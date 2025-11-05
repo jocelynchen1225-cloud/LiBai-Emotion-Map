@@ -1,0 +1,505 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.2848,
+          42.8296
+        ]
+      },
+      "properties": {
+        "Event": "少年/出生",
+        "Start_Year": 701,
+        "End_year": 701,
+        "Location": "碎叶城 (今吉尔吉斯托克马克附近)",
+        "Latitude": 42.8296,
+        "Longitude": 75.2848,
+        "Description": "—",
+        "Poem_Text": "出生地。童年时期迁居蜀中。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.332,
+          29.5398
+        ]
+      },
+      "properties": {
+        "Event": "蜀中游历 ",
+        "Start_Year": 705,
+        "End_year": 725,
+        "Location": "峨眉山 (四川乐山)",
+        "Latitude": 29.5398,
+        "Longitude": 103.332,
+        "Description": "月夜/游历",
+        "Poem_Text": "《峨眉山月歌》，初出蜀地的留恋。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.744,
+          31.778
+        ]
+      },
+      "properties": {
+        "Event": "游历起始",
+        "Start_Year": 725,
+        "End_year": 725,
+        "Location": "蜀中 (四川江油)",
+        "Latitude": 31.778,
+        "Longitude": 104.744,
+        "Description": "游历/启程",
+        "Poem_Text": "青壮年游历起点，“仗剑去国，辞亲远游”。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.2916,
+          30.3877
+        ]
+      },
+      "properties": {
+        "Event": "初出三峡 ",
+        "Start_Year": 726,
+        "End_year": 726,
+        "Location": "荆门/南津关 (湖北宜都)",
+        "Latitude": 30.3877,
+        "Longitude": 111.2916,
+        "Description": "豪迈/展望",
+        "Poem_Text": "《渡荆门送别》，初出巴蜀，视野开阔。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.0861,
+          29.3757
+        ]
+      },
+      "properties": {
+        "Event": "湖湘漫游",
+        "Start_Year": 727,
+        "End_year": 727,
+        "Location": "岳阳楼 (湖南岳阳)",
+        "Latitude": 29.3757,
+        "Longitude": 113.0861,
+        "Description": "登高/情怀",
+        "Poem_Text": "《登岳阳楼》，登高望远，天下情怀。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.6893,
+          31.2559
+        ]
+      },
+      "properties": {
+        "Event": "长住求仕 ",
+        "Start_Year": 727,
+        "End_year": 740,
+        "Location": "安陆 (湖北安陆)",
+        "Latitude": 31.2559,
+        "Longitude": 113.6893,
+        "Description": "隐居/求仕",
+        "Poem_Text": "居住时间最长，娶妻，耕读求仕。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.3056,
+          30.5433
+        ]
+      },
+      "properties": {
+        "Event": "长江中游",
+        "Start_Year": 730,
+        "End_year": 730,
+        "Location": "黄鹤楼 (湖北武汉)",
+        "Latitude": 30.5433,
+        "Longitude": 114.3056,
+        "Description": "名作/送别",
+        "Poem_Text": "《黄鹤楼送孟浩然之广陵》，名作，友情珍重。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.7831,
+          32.0546
+        ]
+      },
+      "properties": {
+        "Event": "江南游历",
+        "Start_Year": 730,
+        "End_year": 742,
+        "Location": "金陵（凤凰台） (江苏南京)",
+        "Latitude": 32.0546,
+        "Longitude": 118.7831,
+        "Description": "怀古/登高",
+        "Poem_Text": "《登金陵凤凰台》，怀古，盛衰感慨。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.996,
+          29.568
+        ]
+      },
+      "properties": {
+        "Event": "江南游历",
+        "Start_Year": 730,
+        "End_year": 742,
+        "Location": "庐山 (江西九江)",
+        "Latitude": 29.568,
+        "Longitude": 115.996,
+        "Description": "名作/山水",
+        "Poem_Text": "《望庐山瀑布》，山水奇景，浪漫主义高峰。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.905,
+          29.4383
+        ]
+      },
+      "properties": {
+        "Event": "江南游历",
+        "Start_Year": 730,
+        "End_year": 742,
+        "Location": "天姥山 (浙江绍兴新昌)",
+        "Latitude": 29.4383,
+        "Longitude": 120.905,
+        "Description": "浪漫/求仙",
+        "Poem_Text": "《梦游天姥吟留别》，求仙访道，浪漫想象。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.8006,
+          32.0257
+        ]
+      },
+      "properties": {
+        "Event": "江南游历",
+        "Start_Year": 730,
+        "End_year": 742,
+        "Location": "金陵/长干里 (江苏南京)",
+        "Latitude": 32.0257,
+        "Longitude": 118.8006,
+        "Description": "主题/民俗",
+        "Poem_Text": "《长干行》，民歌体，夫妻相思。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.9398,
+          34.3416
+        ]
+      },
+      "properties": {
+        "Event": "第一次入长安",
+        "Start_Year": 742,
+        "End_year": 744,
+        "Location": "长安 (陕西西安)",
+        "Latitude": 34.3416,
+        "Longitude": 108.9398,
+        "Description": "事业高峰",
+        "Poem_Text": "初次名动京师，“仰天大笑出门去”。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.969,
+          34.2226
+        ]
+      },
+      "properties": {
+        "Event": "翰林供奉",
+        "Start_Year": 742,
+        "End_year": 744,
+        "Location": "长安/宫廷 (陕西西安)",
+        "Latitude": 34.2226,
+        "Longitude": 108.969,
+        "Description": "宫廷/赞美",
+        "Poem_Text": "《清平调》三首，供奉翰林，宫廷赞美。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.4535,
+          34.6849
+        ]
+      },
+      "properties": {
+        "Event": "被赐金放还",
+        "Start_Year": 744,
+        "End_year": 744,
+        "Location": "长安/洛阳 (受挫离开)",
+        "Latitude": 34.6849,
+        "Longitude": 112.4535,
+        "Description": "情感/不遇",
+        "Poem_Text": "《行路难》三首，怀才不遇，愤懑与挣扎。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.76,
+          32.65
+        ]
+      },
+      "properties": {
+        "Event": "漫游山河 ",
+        "Start_Year": 744,
+        "End_year": 744,
+        "Location": "蜀道 (陕西/四川连接地)",
+        "Latitude": 32.65,
+        "Longitude": 105.76,
+        "Description": "地理奇观/难行",
+        "Poem_Text": "《蜀道难》，回顾巴蜀艰难旅程。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.3468,
+          30.8304
+        ]
+      },
+      "properties": {
+        "Event": "江东游历",
+        "Start_Year": 745,
+        "End_year": 755,
+        "Location": "桃花潭 (安徽泾县)",
+        "Latitude": 30.8304,
+        "Longitude": 118.3468,
+        "Description": "友情/送别",
+        "Poem_Text": "《赠汪伦》，友情，纯粹的离别。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.7426,
+          30.9533
+        ]
+      },
+      "properties": {
+        "Event": "江东游历",
+        "Start_Year": 745,
+        "End_year": 755,
+        "Location": "敬亭山 (安徽宣城)",
+        "Latitude": 30.9533,
+        "Longitude": 118.7426,
+        "Description": "隐居/哲思",
+        "Poem_Text": "《独坐敬亭山》，孤独静谧，晚年哲思。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.5083,
+          31.685
+        ]
+      },
+      "properties": {
+        "Event": "江东游历",
+        "Start_Year": 745,
+        "End_year": 755,
+        "Location": "天门山 (安徽芜湖/马鞍山)",
+        "Latitude": 31.685,
+        "Longitude": 118.5083,
+        "Description": "地理/磅礴",
+        "Poem_Text": "《望天门山》，江山磅礴，自然力量。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.4358,
+          32.3865
+        ]
+      },
+      "properties": {
+        "Event": "安史之乱",
+        "Start_Year": 755,
+        "End_year": 757,
+        "Location": "扬州/旅店 (推测)",
+        "Latitude": 32.3865,
+        "Longitude": 119.4358,
+        "Description": "名作/思乡",
+        "Poem_Text": "《静夜思》，思乡，月夜孤寂。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8226,
+          28.337
+        ]
+      },
+      "properties": {
+        "Event": "被判流放",
+        "Start_Year": 758,
+        "End_year": 758,
+        "Location": "夜郎 (贵州桐梓一带)",
+        "Latitude": 28.337,
+        "Longitude": 106.8226,
+        "Description": "政治/流放",
+        "Poem_Text": "因永王事件被判流放，人生低谷。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.571,
+          31.04
+        ]
+      },
+      "properties": {
+        "Event": "流放转折",
+        "Start_Year": 759,
+        "End_year": 759,
+        "Location": "白帝城 (重庆奉节)",
+        "Latitude": 31.04,
+        "Longitude": 109.571,
+        "Description": "命运转折",
+        "Poem_Text": "遇赦，创作《早发白帝城》，情感由悲转喜。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.489,
+          30.6644
+        ]
+      },
+      "properties": {
+        "Event": "遇赦后漫游",
+        "Start_Year": 759,
+        "End_year": 762,
+        "Location": "秋浦 (安徽池州)",
+        "Latitude": 30.6644,
+        "Longitude": 117.489,
+        "Description": "晚年/衰老",
+        "Poem_Text": "《秋浦歌》，晚年感慨，容颜衰老，怀才不遇。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.8006,
+          32.0257
+        ]
+      },
+      "properties": {
+        "Event": "遇赦后漫游",
+        "Start_Year": 759,
+        "End_year": 762,
+        "Location": "金陵 (江苏南京)",
+        "Latitude": 32.0257,
+        "Longitude": 118.8006,
+        "Description": "怀古/重游",
+        "Poem_Text": "《登金陵凤凰台》，遇赦后重游，情感复杂。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.4982,
+          31.5716
+        ]
+      },
+      "properties": {
+        "Event": "遇赦后漫游",
+        "Start_Year": 759,
+        "End_year": 762,
+        "Location": "当涂 (安徽马鞍山)",
+        "Latitude": 31.5716,
+        "Longitude": 118.4982,
+        "Description": "晚年归宿",
+        "Poem_Text": "晚年寄居，后辞世于此。"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.4982,
+          31.5716
+        ]
+      },
+      "properties": {
+        "Event": "终结",
+        "Start_Year": 762,
+        "End_year": 762,
+        "Location": "当涂 (安徽马鞍山)",
+        "Latitude": 31.5716,
+        "Longitude": 118.4982,
+        "Description": "终点/终结",
+        "Poem_Text": "辞世地。"
+      }
+    }
+  ]
+}

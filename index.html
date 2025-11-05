@@ -1,0 +1,281 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>李白情感流动地图（Sample）</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- noUiSlider -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.js"></script>
+
+  <style>
+    html,body { height:100%; margin:0; font-family: Arial, Helvetica, sans-serif; }
+    #map { position:absolute; top:0; left:0; right:0; bottom:110px; }
+    #controls { position: absolute; left:10px; right:10px; bottom:10px; height:100px; background:rgba(255,255,255,0.95); border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); padding:10px; }
+    #timeline { width:78%; display:inline-block; vertical-align:top; margin-right:12px; }
+    #yearLabel { display:inline-block; width:18%; vertical-align:top; font-weight:600; padding-top:6px; }
+    .legend { position:absolute; top:10px; left:10px; background:rgba(255,255,255,0.95); padding:8px; border-radius:6px; box-shadow:0 1px 4px rgba(0,0,0,0.12); }
+    .legend .row { display:flex; align-items:center; gap:6px; margin-bottom:4px; cursor:pointer; user-select:none; }
+    .colorbox { width:14px; height:14px; border-radius:2px; border:1px solid rgba(0,0,0,0.15); }
+    .infoPopup { max-width:320px; }
+    #playBtn { margin-left:8px; padding:6px 10px; }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<!-- 图例（情感6色示例 — 现在是占位，后面接 emotion 即可启用） -->
+<div class="legend" id="legend" title="情感图例（点击可筛选）" style="display:none;">
+  <!-- will be populated by JS when emotion present -->
+</div>
+
+<div id="controls">
+  <div id="timeline"></div>
+  <div id="yearLabel">年份范围：全部</div>
+  <button id="playBtn">▶ 播放</button>
+</div>
+
+<script>
+(async function(){
+
+  // -----------------------
+  // 配置区（你可以按需改色或字段名）
+  // -----------------------
+  const DATA_PATHS = ['data/sample.geojson', 'data/sample.json', 'sample.geojson', 'sample.json'];
+  const DEFAULT_MARKER_COLOR = '#E84A5F';
+  // 如果以后接入情感，这里是 emotion->颜色映射（示例）
+  const EMOTION_COLORS = {
+    'haofang': '#E84A5F',   // 豪放：红
+    'sixiang': '#FFFFFF',   // 思乡/思念：白（示例）
+    'qingyi': '#6FCF97',    // 清逸：绿
+    'shiyi': '#4A90E2',     // 失意：蓝
+    'jiaguo': '#C56CF0',    // 家国：紫
+    'chaoxian': '#FFA931'   // 超然/仙意：橙
+  };
+
+  // -----------------------
+  // 初始化地图
+  // -----------------------
+  const map = L.map('map', { zoomControl: true }).setView([31, 108], 5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
+
+  // -----------------------
+  // 尝试加载数据（兼容多个文件名）
+  // -----------------------
+  let geo = null;
+  for (const p of DATA_PATHS) {
+    try {
+      const resp = await fetch(p);
+      if (!resp.ok) throw new Error('not ok');
+      geo = await resp.json();
+      console.log('Loaded data from', p);
+      break;
+    } catch(e) {
+      // console.log('failed to load', p, e);
+    }
+  }
+  if (!geo) {
+    // 常见问题提示（file:// 导致 fetch 失败）
+    const msg = `
+      无法通过 fetch 加载 data 文件。
+      如果你是双击打开 index.html（file://），某些浏览器会禁止本地 fetch。
+      解决方法一：在项目目录打开终端运行：\n
+        python3 -m http.server 8000\n
+      然后在浏览器访问：http://localhost:8000/index.html\n
+      方法二：把 sample.geojson 放在同目录并确保文件名为 data/sample.geojson 或 sample.geojson。
+    `;
+    alert(msg);
+    console.error(msg);
+    return;
+  }
+
+  // -----------------------
+  // 规范化属性名：支持 Start_Year / End_year / End_Year
+  // -----------------------
+  function normProps(props) {
+    const p = Object.assign({}, props);
+    if (p.Start_Year === undefined && p.start_year !== undefined) p.Start_Year = p.start_year;
+    if (p.End_Year === undefined && p.End_year !== undefined) p.End_Year = p.End_year;
+    if (p.End_Year === undefined && p.end_year !== undefined) p.End_Year = p.end_year;
+    // also support lowercase keys
+    if (p.Start_Year === undefined && p.startYear !== undefined) p.Start_Year = p.startYear;
+    return p;
+  }
+
+  // -----------------------
+  // 如果 geometry 为空但 properties 有 Lat/Lon，则补 geometry
+  // -----------------------
+  geo.features.forEach(f => {
+    if ((!f.geometry || f.geometry === null) && f.properties) {
+      const lat = (f.properties.Latitude !== undefined) ? f.properties.Latitude :
+                  (f.properties.latitude !== undefined) ? f.properties.latitude : null;
+      const lon = (f.properties.Longitude !== undefined) ? f.properties.Longitude :
+                  (f.properties.longitude !== undefined) ? f.properties.longitude : null;
+      if (lat !== null && lon !== null) {
+        f.geometry = { type: 'Point', coordinates: [parseFloat(lon), parseFloat(lat)] };
+      }
+    }
+  });
+
+  // -----------------------
+  // 提取年份范围（基于 Start_Year / End_Year）
+  // -----------------------
+  let allStarts = [], allEnds = [];
+  geo.features.forEach(f => {
+    const p = normProps(f.properties || {});
+    const s = parseInt(p.Start_Year);
+    const e = parseInt(p.End_Year !== undefined ? p.End_Year : (p.Start_Year !== undefined ? p.Start_Year : NaN));
+    if (!isNaN(s)) allStarts.push(s);
+    if (!isNaN(e)) allEnds.push(e);
+  });
+  const minYear = allStarts.length? Math.min(...allStarts) : 700;
+  const maxYear = allEnds.length? Math.max(...allEnds) : 770;
+
+  // -----------------------
+  // 创建 marker LayerGroup 与索引
+  // -----------------------
+  const markers = []; // {layer, start, end, props}
+  const geoLayer = L.layerGroup().addTo(map);
+
+  function getColorForFeature(props) {
+    // 如果存在 emotion 字段则用它，否则用默认颜色
+    const em = (props && (props.emotion || props.Emotion || props.emotion_label)) || null;
+    if (em && EMOTION_COLORS[em]) return EMOTION_COLORS[em];
+    return DEFAULT_MARKER_COLOR;
+  }
+
+  geo.features.forEach(f => {
+    if (!f.geometry || f.geometry.type !== 'Point') return;
+    const coords = f.geometry.coordinates; // [lon, lat]
+    const props = normProps(f.properties || {});
+    const lat = coords[1], lon = coords[0];
+    const color = getColorForFeature(props);
+
+    const circle = L.circleMarker([lat, lon], {
+      radius: 7,
+      fillColor: color,
+      color: '#333',
+      weight: 0.8,
+      fillOpacity: 0.95
+    });
+
+    // popup 内容
+    const title = props.Event || props.event || props.EventName || props.Name || '事件';
+    const s = props.Start_Year !== undefined ? props.Start_Year : '';
+    const e = props.End_Year !== undefined ? props.End_Year : s;
+    const desc = props.Description || props.description || '';
+    const loc = props.Location || props.location || '';
+    const poem = props.Poem_Text ? String(props.Poem_Text).replace(/\\n/g, '<br/>') : (props.PoemText ? String(props.PoemText).replace(/\\n/g,'<br/>') : '');
+
+    const html = `<div class="infoPopup">
+      <b>${title}</b><br/>
+      <small>${loc}</small><br/>
+      <i>年份：${s}${(e && e!=s)?(' - ' + e):''}</i><br/>
+      <div style="margin-top:6px">${desc}</div>
+      ${poem? ('<hr/>' + poem) : ''}
+    </div>`;
+
+    circle.bindPopup(html);
+    circle.addTo(geoLayer);
+
+    const start = !isNaN(parseInt(s)) ? parseInt(s) : minYear;
+    const end = !isNaN(parseInt(e)) ? parseInt(e) : start;
+    markers.push({ layer: circle, start, end, props });
+  });
+
+  // fit bounds if markers exist
+  if (markers.length) {
+    const group = L.featureGroup(markers.map(m => m.layer));
+    map.fitBounds(group.getBounds().pad(0.12));
+  }
+
+  // -----------------------
+  // 时间滑块（noUiSlider）
+  // -----------------------
+  const sliderEl = document.getElementById('timeline');
+  noUiSlider.create(sliderEl, {
+    start: [minYear, maxYear],
+    connect: true,
+    range: { min: minYear, max: maxYear },
+    step: 1,
+    tooltips: [true, true],
+    format: { to: v => Math.round(v), from: v => Number(v) }
+  });
+
+  const yearLabel = document.getElementById('yearLabel');
+  function updateFilter(vals) {
+    const start = parseInt(vals[0]), end = parseInt(vals[1]);
+    yearLabel.innerText = `年份范围：${start} - ${end}`;
+    markers.forEach(m => {
+      if (m.start <= end && m.end >= start) {
+        if (!geoLayer.hasLayer(m.layer)) geoLayer.addLayer(m.layer);
+      } else {
+        if (geoLayer.hasLayer(m.layer)) geoLayer.removeLayer(m.layer);
+      }
+    });
+  }
+
+  sliderEl.noUiSlider.on('update', (vals) => updateFilter(vals));
+  // 初始化一次
+  updateFilter([minYear, maxYear]);
+
+  // -----------------------
+  // 播放动画（自动推进年份窗口）
+  // -----------------------
+  let playTimer = null;
+  const playBtn = document.getElementById('playBtn');
+  playBtn.addEventListener('click', () => {
+    if (playTimer) {
+      clearInterval(playTimer); playTimer = null; playBtn.textContent = '▶ 播放';
+      return;
+    }
+    playBtn.textContent = '⏸ 停止';
+    let curStart = minYear, curEnd = minYear + 3;
+    sliderEl.noUiSlider.set([curStart, curEnd]);
+    playTimer = setInterval(() => {
+      curStart++; curEnd++;
+      if (curEnd > maxYear) { clearInterval(playTimer); playTimer = null; playBtn.textContent = '▶ 播放'; return; }
+      sliderEl.noUiSlider.set([curStart, curEnd]);
+    }, 700);
+  });
+
+  // -----------------------
+  // 若数据含 emotion 字段则启用图例与交互过滤（自动检测）
+  // -----------------------
+  const anyEmotion = geo.features.some(f => {
+    const p = f.properties || {};
+    return p.emotion || p.Emotion || p.emotion_label;
+  });
+  if (anyEmotion) {
+    const legend = document.getElementById('legend');
+    legend.style.display = 'block';
+    // build legend rows (use EMOTION_COLORS keys)
+    Object.entries(EMOTION_COLORS).forEach(([k,color]) => {
+      const row = document.createElement('div'); row.className = 'row';
+      const box = document.createElement('span'); box.className = 'colorbox'; box.style.background = color;
+      const label = document.createElement('span'); label.textContent = k;
+      row.appendChild(box); row.appendChild(label);
+      row.onclick = () => {
+        // toggle filter: only show this emotion
+        markers.forEach(m => {
+          const em = m.props.emotion || m.props.Emotion || m.props.emotion_label || null;
+          if (em === k) {
+            if (!geoLayer.hasLayer(m.layer)) geoLayer.addLayer(m.layer);
+          } else {
+            if (geoLayer.hasLayer(m.layer)) geoLayer.removeLayer(m.layer);
+          }
+        });
+      };
+      legend.appendChild(row);
+    });
+  }
+
+})(); // end async
+</script>
+</body>
+</html>
